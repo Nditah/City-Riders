@@ -3,6 +3,10 @@ import type { Listing, ParkingBay, Place, RiderEvent } from './types'
 const councilSource = 'Birmingham City Council motorcycle parking directory'
 const councilUrl = 'https://www.birmingham.gov.uk/directory/19/'
 
+export function assetUrl(path: string) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+}
+
 export const parkingBays: ParkingBay[] = [
   {
     id: 'newhall-street',

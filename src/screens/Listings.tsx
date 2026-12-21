@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ProvenanceBadge } from '../components/Badges'
 import { Header } from '../components/Header'
-import { listings, mapsUrl } from '../data'
+import { assetUrl, listings, mapsUrl } from '../data'
 import type { ListingCategory } from '../types'
 
 const categories: { id: 'all' | ListingCategory; label: string }[] = [
@@ -61,7 +61,7 @@ export function Listings() {
       </div>
       {results.map((listing) => (
         <Link key={listing.id} to={`/listings/${listing.id}`} className="place-card listing-card">
-          <img src={listing.image} alt="" />
+          <img src={assetUrl(listing.image)} alt="" />
           <div>
             <h3>{listing.name}</h3>
             <div className="muted small">{listing.area} · {categoryLabel(listing.category)}</div>
@@ -85,7 +85,7 @@ export function ListingDetail() {
     <div>
       <Header back title="Listing" />
       <figure className="listing-photo">
-        <img src={listing.image} alt={listing.imageAlt} />
+        <img src={assetUrl(listing.image)} alt={listing.imageAlt} />
         <figcaption>Sample image for the prototype. Not a photo of this business.</figcaption>
       </figure>
       <div className="detail-hero">
